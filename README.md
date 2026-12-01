@@ -1,1 +1,7 @@
 # aoc-2026
+# Solutions to [Advent of Code 2026](https://adventofcode.com/2026)
+
+## Progress
+| Day | Part 1 | Part 2 |
+| --- | ------ | ------ |
+| 1 | :star: | :star: |
