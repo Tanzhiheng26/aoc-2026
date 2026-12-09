@@ -14,6 +14,49 @@ def read_input(file):
     return adj_list
 
 def part1(input_file):
+    grid = get_grid(input_file)
+    length = len(grid)
+    return grid[length // 2][length // 2]
+
+def part2(input_file):
+    grid = get_grid(input_file)
+    length = len(grid)
+    indices = {}
+
+    for r in range(length):
+        for c in range(length):
+            if grid[r][c] in ['1', '2', '3', '2026']:
+                indices[grid[r][c]] = (r, c)
+
+    return indices
+
+'''
+Part 2 working
+1: (27, 36)
+2: (9, 7)
+3: (36, 31)
+2026: (15, 27)
+
+- Move right 20 units
+1: (47, 36)
+2: (29, 7)
+3: (56, 31)
+2026: (35, 27)
+
+- Flip across y = 20
+1: (47, 4)  36 - 2 * (36 - 20) = 4
+2: (29, 33) 7 + 2 * (20 - 7) = 33
+3: (56, 9)  31 - 2 * (31 - 20) = 9
+2026: (35, 13) 27 - 2 * (27 - 20) = 13
+
+- Move up 26 units
+1: (47, 30)
+2: (29, 59)
+3: (56, 35)
+2026: (35, 39)
+'''
+
+def get_grid(input_file):
     adj_list = read_input(input_file)
     corners = []
     edges = set()
@@ -69,6 +112,4 @@ def part1(input_file):
                 if v != grid[r - 1][c - 1]:
                     grid[r][c] = v
 
-    return grid[length // 2][length // 2]
-
-print(part1("input.txt"))
+    return grid
